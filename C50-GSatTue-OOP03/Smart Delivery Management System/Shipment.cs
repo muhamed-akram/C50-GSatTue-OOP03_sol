@@ -83,7 +83,7 @@ namespace C50_GSatTue_OOP03.Smart_Delivery_Management_System
 
         }
 
-        public virtual decimal EstimatedCost
+        public virtual decimal EstimatedCost 
         {
             get { return DeliveryFee + (Weight * 5); }
         }
@@ -97,7 +97,19 @@ namespace C50_GSatTue_OOP03.Smart_Delivery_Management_System
                 DeliveryFee = newFee;
         }
 
-        public void PrintShipment()
+        public void weight_update(decimal newWeight)
+        {
+
+            Weight = newWeight;
+
+        }
+
+        public void weight_update(decimal newWeight, decimal PacckingWeight)
+        {
+            Weight = newWeight + PacckingWeight;
+        }
+
+        public virtual void PrintShipment()
         {
             Console.WriteLine($"Tracking Code  : {TrackingCode}");
             Console.WriteLine($"Description    : {Description}");
