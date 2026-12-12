@@ -30,5 +30,14 @@ namespace C50_GSatTue_OOP03.Smart_Delivery_Management_System
         {
             get => base.EstimatedCost + ExtraFees;
         }
+        public override void PrintShipment()
+        {
+            Console.WriteLine($"Tracking Code  : {TrackingCode}");
+            Console.WriteLine($"Description    : {Description}");
+            Console.WriteLine($"Weight         : {Weight}");
+            Console.WriteLine($"Delivery Fee   : {DeliveryFee}");
+            Console.WriteLine($"EstimatedCost : {this.EstimatedCost}");
+            Console.WriteLine($"Extra Fees : {ExtraFees}");
+        }
     }
 }

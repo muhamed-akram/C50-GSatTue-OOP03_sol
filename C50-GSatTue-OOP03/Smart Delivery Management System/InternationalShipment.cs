@@ -42,5 +42,16 @@ namespace C50_GSatTue_OOP03.Smart_Delivery_Management_System
         {
             get => base.EstimatedCost + CustomFess;
         }
+
+        public override void PrintShipment()
+        {
+            Console.WriteLine($"Tracking Code  : {TrackingCode}");
+            Console.WriteLine($"Description    : {Description}");
+            Console.WriteLine($"Weight         : {Weight}");
+            Console.WriteLine($"Delivery Fee   : {DeliveryFee}");
+            Console.WriteLine($"EstimatedCost : {this.EstimatedCost}");
+            Console.WriteLine($"Destination Country: {DestinationCountry}");
+            Console.WriteLine($"Custom Fees: {CustomFess}");
+        }
     }
 }
