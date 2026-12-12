@@ -12,5 +12,7 @@ namespace C50_GSatTue_OOP03.Smart_Delivery_Management_System
         {
 
         }
+
+        public override decimal EstimatedCost => base.EstimatedCost;
     }
 }
