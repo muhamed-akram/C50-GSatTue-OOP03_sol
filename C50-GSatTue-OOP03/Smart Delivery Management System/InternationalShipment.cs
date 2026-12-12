@@ -53,5 +53,9 @@ namespace C50_GSatTue_OOP03.Smart_Delivery_Management_System
             Console.WriteLine($"Destination Country: {DestinationCountry}");
             Console.WriteLine($"Custom Fees: {CustomFess}");
         }
+        public virtual void GenerateCustomsReport()
+        {
+            Console.WriteLine($"Customs report for {TrackingCode}: {DestinationCountry}, fee {CustomFess} EGP");
+        }
     }
 }
