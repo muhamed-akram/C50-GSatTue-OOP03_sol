@@ -19,7 +19,12 @@ namespace C50_GSatTue_OOP03.Smart_Delivery_Management_System
             shipments = new Shipment[size];
             this.centerName = centerName;
         }
+        #endregion
 
+        #region Properties
+        public string CenterName => centerName;
+
+        public Driver Driver { get; set; }   // NEW: Aggregation
         #endregion
 
         #region Indexers
@@ -27,18 +32,15 @@ namespace C50_GSatTue_OOP03.Smart_Delivery_Management_System
         {
             get
             {
-                if (shipments == null || index >= size || index < 0)
+                if (index >= size || index < 0)
                     return default;
 
                 return shipments[index];
             }
-
             set
             {
                 if (index < size && index >= 0)
                     shipments[index] = value;
-                else
-                    return;
             }
         }
 
@@ -46,26 +48,25 @@ namespace C50_GSatTue_OOP03.Smart_Delivery_Management_System
         {
             get
             {
-                if (shipments == null || string.IsNullOrWhiteSpace(trackingCode))
+                if (string.IsNullOrWhiteSpace(trackingCode))
                     return default;
 
                 for (int i = 0; i < size; i++)
                 {
-                    if (string.Equals(shipments[i].TrackingCode, trackingCode, StringComparison.OrdinalIgnoreCase))
+                    // FIXED: skip empty slots
+                    if (shipments[i] != null &&
+                        string.Equals(shipments[i].TrackingCode, trackingCode, StringComparison.OrdinalIgnoreCase))
                         return shipments[i];
                 }
                 return default;
-
             }
         }
-
-        public string CenterName => centerName;
         #endregion
 
         #region Methods
         public bool AddShipment(Shipment shipment)
         {
-            if (shipments == null)
+            if (shipment == null)
                 return false;
 
             for (int i = 0; i < size; i++)
@@ -102,8 +103,8 @@ namespace C50_GSatTue_OOP03.Smart_Delivery_Management_System
             {
                 if (shipments[i] != null)
                 {
-                    shipments[i].PrintShipment();
-                    Console.WriteLine();
+                    shipments[i].PrintShipment();   // Dynamic binding
+                    Console.WriteLine("------------------------------------------");
                     flag = true;
                 }
             }
@@ -111,9 +112,6 @@ namespace C50_GSatTue_OOP03.Smart_Delivery_Management_System
             if (!flag)
                 Console.WriteLine("No shipments in this center.");
         }
-        #endregion 
+        #endregion
     }
-
-
-
 }
